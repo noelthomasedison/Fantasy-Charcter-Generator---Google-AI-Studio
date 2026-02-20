@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-fantasy: "Cinzel", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  --font-serif: "Libre Baskerville", Garamond, "Apple Garamond", "Baskerville", "Times New Roman", serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[#0c0a09] text-[#e7d7b5] font-serif;
+  }
+}
+
+.workbench-bg {
+  background-color: #0c0a09;
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(20, 15, 10, 0.4) 0%, transparent 100%),
+    radial-gradient(circle at 20% 30%, rgba(40, 30, 20, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(30, 25, 15, 0.2) 0%, transparent 50%);
+  position: relative;
+  overflow: hidden;
+}
+
+.workbench-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.parchment {
+  background-color: #e7d7b5;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(0,0,0,0.02) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(0,0,0,0.02) 0%, transparent 20%);
+  color: #2c1810;
+  box-shadow: 
+    0 10px 30px -5px rgba(0,0,0,0.7),
+    inset 0 0 60px rgba(139, 69, 19, 0.1);
+  border: 1px solid rgba(139, 69, 19, 0.2);
+  position: relative;
+}
+
+.parchment::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.brass-frame {
+  border: 8px solid #8b6b23;
+  border-image: linear-gradient(to bottom right, #b8860b, #8b6b23, #5d4037, #b8860b) 1;
+  box-shadow: 
+    0 4px 10px rgba(0,0,0,0.5),
+    inset 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.btn-carved {
+  background: linear-gradient(to bottom, #5d4037, #3e2723);
+  border-bottom: 4px solid #1a0f0a;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  transition: all 0.1s ease;
+}
+
+.btn-carved:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.btn-metal {
+  background: linear-gradient(to bottom, #78909c, #455a64);
+  border-bottom: 4px solid #263238;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  transition: all 0.1s ease;
+}
+
+.btn-metal:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.player-card {
+  @apply rounded-sm transition-all duration-500;
+  background-color: #e7d7b5;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(0,0,0,0.02) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(0,0,0,0.02) 0%, transparent 20%);
+  color: #2c1810;
+  border: 2px solid #8b6b23;
+  outline: 8px solid #e7d7b5;
+  outline-offset: -12px;
+  box-shadow: 
+    0 20px 50px rgba(0,0,0,0.8),
+    inset 0 0 100px rgba(139, 69, 19, 0.15);
+  position: relative;
+}
+
+.player-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.card-inner-border {
+  @apply border border-[#8b4513]/20 m-1 h-full;
+}
+
+.stat-badge {
+  @apply flex flex-col items-center justify-center p-2 bg-[#1a140f]/5 rounded border border-[#8b4513]/10;
+}
+
+.deck-item {
+  @apply p-3 rounded border border-[#8b4513]/20 hover:brightness-110 cursor-pointer transition-all flex items-center gap-3 shadow-md;
+  background-color: #e7d7b5;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(0,0,0,0.02) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(0,0,0,0.02) 0%, transparent 20%);
+  color: #2c1810;
+  position: relative;
+}
+
+.deck-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(139, 69, 19, 0.05);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #8b6b23;
+  border-radius: 10px;
+}

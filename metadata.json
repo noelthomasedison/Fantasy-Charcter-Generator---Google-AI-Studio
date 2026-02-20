@@ -1,0 +1,5 @@
+{
+  "name": "Fantasy Character Generator",
+  "description": "A simple tool to generate unique fantasy characters with names and classes.",
+  "requestFramePermissions": []
+}
